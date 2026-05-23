@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius: 0.75rem;
+}
+
+:root {
+  /* Liquid Obsidian & Vivid Crimson Palette */
+  --background: #000000;
+  --foreground: #ffffff;
+  
+  --card: rgba(18, 18, 18, 0.4);
+  --card-foreground: #ffffff;
+  
+  --popover: rgba(18, 18, 18, 0.9);
+  --popover-foreground: #ffffff;
+  
+  --primary: #FF0000;
+  --primary-foreground: #ffffff;
+  
+  --secondary: rgba(30, 30, 30, 0.6);
+  --secondary-foreground: #a3a3a3;
+  
+  --muted: rgba(20, 20, 20, 0.8);
+  --muted-foreground: #a3a3a3;
+  
+  --accent: #FF0000;
+  --accent-foreground: #ffffff;
+  
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.05);
+  --ring: #FF0000;
+}
+
+.dark {
+  /* Mantemos idêntico pois o app é exclusivamente Dark */
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: rgba(18, 18, 18, 0.4);
+  --card-foreground: #ffffff;
+  --popover: rgba(18, 18, 18, 0.9);
+  --popover-foreground: #ffffff;
+  --primary: #FF0000;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(30, 30, 30, 0.6);
+  --secondary-foreground: #a3a3a3;
+  --muted: rgba(20, 20, 20, 0.8);
+  --muted-foreground: #a3a3a3;
+  --accent: #FF0000;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.05);
+  --ring: #FF0000;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-red-600/30 selection:text-white overflow-x-hidden;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+  }
+  p, span, label, li {
+    @apply leading-relaxed;
+    line-height: 1.65;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply leading-tight;
+    line-height: 1.2;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(15, 15, 15, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-panel-hover {
+  @apply transition-all duration-300;
+}
+.glass-panel-hover:hover {
+  background: rgba(15, 15, 15, 0.6);
+  border-color: rgba(255, 0, 0, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(255, 0, 0, 0.05);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  @apply transition-all duration-200;
+}
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: #FF0000;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.15);
+}
+
+/* Red Glow Effect */
+.glow-red {
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.25);
+}
+
+.glow-red-hover:hover {
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF0000;
+}

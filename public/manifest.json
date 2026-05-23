@@ -1,0 +1,21 @@
+{
+  "short_name": "DarkPrime",
+  "name": "DarkPrime - Alta Performance",
+  "icons": [
+    {
+      "src": "/manus-storage/skull-logo_48a12c8e.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/manus-storage/skull-logo_48a12c8e.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#000000",
+  "theme_color": "#FF0000",
+  "display": "standalone",
+  "orientation": "portrait"
+}
